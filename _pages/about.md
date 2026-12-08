@@ -2,6 +2,7 @@
 layout: about
 title: about
 permalink: /
+lang: zh
 subtitle: <a href='https://www.bnuzh.edu.cn/' target='_blank'>北京师范大学珠海校区</a>. 文理学院统计系. Email:clxie@bnu.edu.cn.
 
 profile:

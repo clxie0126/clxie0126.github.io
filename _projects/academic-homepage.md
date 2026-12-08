@@ -1,9 +1,12 @@
 ---
 layout: page
-title: 论文生成工具
-description: 基于北京师范大学毕业论文模板进行论文生成，包括题目选择、数值实验、论文写作等功能
+title: stat-research-pipeline
+description: 基于统计学理论论文的研究方案，自动生成手稿，进行审稿加改稿的迭代
+authors: Chuanlong Xie, Jingyao Geng, Weizhou Sun
 importance: 1
 category: fun
-github: https://github.com/whenpoem/aiscientist
-redirect: https://github.com/whenpoem/aiscientist
+lang: zh
+github: https://github.com/clxie0126/stat-research-pipeline
+redirect: https://github.com/clxie0126/stat-research-pipeline
 ---
+

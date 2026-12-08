@@ -2,8 +2,9 @@
 layout: page
 title: Projects
 permalink: /projects/
+lang: zh
 description: 团队成员近期做的有趣的工作。
-nav: True
+nav: true
 nav_order: 3
 display_categories: [work, fun]
 horizontal: false
@@ -18,6 +19,9 @@ horizontal: false
     <h2 class="category">{{ category }}</h2>
   </a>
   {% assign categorized_projects = site.projects | where: "category", category %}
+  {% if page.lang %}
+    {% assign categorized_projects = categorized_projects | where: "lang", page.lang %}
+  {% endif %}
   {% assign sorted_projects = categorized_projects | sort: "importance" %}
   <!-- Generate cards for each project -->
   {% if page.horizontal %}
@@ -42,6 +46,9 @@ horizontal: false
 <!-- Display projects without categories -->
 
 {% assign sorted_projects = site.projects | sort: "importance" %}
+{% if page.lang %}
+  {% assign sorted_projects = sorted_projects | where: "lang", page.lang %}
+{% endif %}
 
   <!-- Generate cards for each project -->
 

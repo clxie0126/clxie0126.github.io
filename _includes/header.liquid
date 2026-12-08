@@ -47,10 +47,10 @@
           {% endfor %}
 
           <!-- About -->
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">
+          <li class="nav-item {% if page.permalink == '/' or page.permalink == '/en/' %}active{% endif %}">
+            <a class="nav-link" href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">
               {{- about_title }}
-              {% if page.permalink == '/' %}
+              {% if page.permalink == '/' or page.permalink == '/en/' %}
                 <span class="sr-only">(current)</span>
               {% endif %}
             </a>
@@ -59,7 +59,17 @@
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}
-            {% if p.nav and p.autogen == null %}
+            {% assign show_nav_item = true %}
+            {% if p.lang %}
+              {% if page.lang %}
+                {% if p.lang != page.lang %}
+                  {% assign show_nav_item = false %}
+                {% endif %}
+              {% elsif p.lang == 'en' %}
+                {% assign show_nav_item = false %}
+              {% endif %}
+            {% endif %}
+            {% if p.nav and p.autogen == null and show_nav_item %}
               {% if p.dropdown %}
                 {% assign has_active_child = false %}
                 {% for child in p.children %}
@@ -117,6 +127,24 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          <!-- Language switcher -->
+          <li class="nav-item">
+            {% if page.lang == 'en' %}
+              {% if page.permalink == '/en/projects/' %}
+                {% assign lang_switch_url = '/projects/' %}
+              {% else %}
+                {% assign lang_switch_url = '/' %}
+              {% endif %}
+              <a class="nav-link" href="{{ lang_switch_url | relative_url }}" title="切换到中文">中文</a>
+            {% else %}
+              {% if page.permalink == '/projects/' %}
+                {% assign lang_switch_url = '/en/projects/' %}
+              {% else %}
+                {% assign lang_switch_url = '/en/' %}
+              {% endif %}
+              <a class="nav-link" href="{{ lang_switch_url | relative_url }}" title="Switch to English">English</a>
+            {% endif %}
+          </li>
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">

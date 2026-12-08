@@ -11,10 +11,21 @@
           class="card-img-top"
         %}
       {% endif %}
-      <div class="card-body">
-        <h2 class="card-title">{{ project.title }}</h2>
-        <p class="card-text">{{ project.description }}</p>
-        <div class="row ml-1 mr-1 p-0">
+          <div class="card-body">
+            <h2 class="card-title">{{ project.title }}</h2>
+            {% if project.authors %}
+              <p class="card-text text-muted mb-1"><small>{{ project.authors }}</small></p>
+            {% endif %}
+            <p class="card-text">{{ project.description }}</p>
+            {% if project.github %}
+              <p class="card-text mb-2">
+                <small>
+                  <i class="fa-brands fa-github"></i>
+                  {{ project.github | remove: 'https://' | remove: 'http://' }}
+                </small>
+              </p>
+            {% endif %}
+            <div class="row ml-1 mr-1 p-0">
           {% if project.github %}
             <div class="github-icon">
               <div class="icon" data-toggle="tooltip" title="Code Repository">
