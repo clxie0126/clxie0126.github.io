@@ -23,6 +23,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Recent interesting work by lab members.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/en/projects/";
+          },
         },{id: "nav-teaching",
           title: "Teaching",
           description: "",
@@ -40,9 +47,17 @@ ninja.data = [{
         },{id: "news-我的个人学术主页上线啦",
           title: '我的个人学术主页上线啦',
           description: "",
-          section: "News",},{id: "projects-论文生成工具",
-          title: '论文生成工具',
-          description: "基于北京师范大学毕业论文模板进行论文生成，包括题目选择、数值实验、论文写作等功能",
+          section: "News",},{id: "news-my-academic-homepage-is-now-online",
+          title: 'My academic homepage is now online.',
+          description: "",
+          section: "News",},{id: "projects-stat-research-pipeline",
+          title: 'stat-research-pipeline',
+          description: "An automated research pipeline for statistics theory papers: from research plan to manuscript generation, with iterative review and revision.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/academic-homepage-en/";
+            },},{id: "projects-stat-research-pipeline",
+          title: 'stat-research-pipeline',
+          description: "基于统计学理论论文的研究方案，自动生成手稿，进行审稿加改稿的迭代",
           section: "Projects",handler: () => {
               window.location.href = "/projects/academic-homepage/";
             },},{id: "teachings-深度学习",
